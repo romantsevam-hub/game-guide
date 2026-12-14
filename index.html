@@ -263,4 +263,143 @@
       <div id="randomResult" class="pick-box">Натисни кнопку вище, щоб отримати пораду на вечір.</div>
     </section>
 
-    <div class="filters
+    <div class="filters" role="group" aria-label="Фільтр за настроєм">
+      <button class="filter-btn active" data-mood="all" type="button">Усі (5)</button>
+      <button class="filter-btn" data-mood="scifi" type="button">🚀 Фантастика</button>
+      <button class="filter-btn" data-mood="comedy" type="button">😄 Комедія / Пригоди</button>
+      <button class="filter-btn" data-mood="thriller" type="button">🕵️ Детектив / Трилер</button>
+    </div>
+
+    <main class="grid" id="moviesGrid">
+      <article class="card" data-mood="scifi">
+        <div>
+          <div class="poster">🌌</div>
+          <span class="tag">Фантастика · 2014</span>
+          <h2>Інтерстеллар</h2>
+          <p>Масштабна космічна подорож крізь кротову нору заради порятунку людства та глибока історія про час і родину.</p>
+        </div>
+      </article>
+
+      <article class="card" data-mood="thriller">
+        <div>
+          <div class="poster">🔪</div>
+          <span class="tag">Детектив · 2019</span>
+          <h2>Ножі наголо</h2>
+          <p>Дотепний сучасний детектив про загадкову смерть відомого письменника у великому маєтку та харизматичного слідчого.</p>
+        </div>
+      </article>
+
+      <article class="card" data-mood="comedy">
+        <div>
+          <div class="poster">🕶️</div>
+          <span class="tag">Комедія · 2021</span>
+          <h2>Персонаж</h2>
+          <p>Легкий і драйвовий фільм про неігрового персонажа відеогри, який раптом усвідомлює свій світ і стає героєм.</p>
+        </div>
+      </article>
+
+      <article class="card" data-mood="scifi">
+        <div>
+          <div class="poster">🏜️</div>
+          <span class="tag">Фантастика · 2021</span>
+          <h2>Дюна</h2>
+          <p>Візуально вражаюча епічна сага про пустельну планету Арракіс, прянощі та боротьбу за майбутнє.</p>
+        </div>
+      </article>
+
+      <article class="card" data-mood="comedy">
+        <div>
+          <div class="poster">🧭</div>
+          <span class="tag">Пригоди · 1985</span>
+          <h2>Назад у майбутнє</h2>
+          <p>Класика пригод про подорожі в часі, яка легко піднімає настрій у будь-якому віці.</p>
+        </div>
+      </article>
+    </main>
+
+    <section class="checklist-section">
+      <h2>Чекліст ідеального кіновечора</h2>
+      <ul>
+        <li>🍿 Приготувати попкорн або улюблені снеки</li>
+        <li>🔇 Вимкнути сповіщення на телефоні</li>
+        <li>💡 Приглушити світло та налаштувати звук</li>
+      </ul>
+    </section>
+
+    <footer>
+      <!-- ВПИШИ СВОЄ ІМ'Я АБО НІКНЕЙМ ТА РІК У РЯДКУ НИЖЧЕ (КРОК 3) -->
+      <p>Створено: <strong>[Твоє ім'я], 10 клас, 2026</strong> · <a href="#top">Вгору</a></p>
+    </footer>
+  </div>
+
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+    const htmlEl = document.documentElement;
+
+    themeToggle.addEventListener("click", () => {
+      const isDark = htmlEl.getAttribute("data-theme") === "dark";
+      const nextTheme = isDark ? "light" : "dark";
+      htmlEl.setAttribute("data-theme", nextTheme);
+      themeToggle.textContent = nextTheme === "dark" ? "☀️ Світла тема" : "🌙 Темна тема";
+    });
+
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll(".card");
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const mood = btn.dataset.mood;
+
+        cards.forEach((card) => {
+          const match = mood === "all" || card.dataset.mood === mood;
+          card.classList.toggle("hidden", !match);
+        });
+      });
+    });
+
+    const randomBtn = document.getElementById("randomMovieBtn");
+    const randomResult = document.getElementById("randomResult");
+    const suggestions = [
+      "«Інтерстеллар» — якщо хочеш великого космосу та емоцій.",
+      "«Ножі наголо» — якщо хочеш закручений детектив із гумором.",
+      "«Персонаж» — якщо хочеш легкий і бадьорий вечір.",
+      "«Дюна» — якщо хочеш атмосферу та потужний саундтрек.",
+      "«Назад у майбутнє» — безпрограшна класика на всі часи."
+    ];
+
+    randomBtn.addEventListener("click", () => {
+      const idx = Math.floor(Math.random() * suggestions.length);
+      randomResult.textContent = "✨ Рекомендація: " + suggestions[idx];
+    });
+  </script>
+</body>
+</html>
+<article class="card" data-category="calm">
+  <div class="poster">🌌</div>
+  <span class="tag">Спокійний вечір</span>
+  <h2>Інтерстеллар (2014)</h2>
+  <p>Масштабна наукова фантастика про космос, час і людський вибір.</p>
+</article>
+
+<article class="card" data-category="company">
+  <div class="poster">😂</div>
+  <span class="tag">Для компанії</span>
+  <h2>1+1 / Недоторканні (2011)</h2>
+  <p>Душевна комедія-драма з живим гумором і легкою атмосферою.</p>
+</article>
+
+<article class="card" data-category="calm">
+  <div class="poster">🧭</div>
+  <span class="tag">Спокійний вечір</span>
+  <h2>Таємне життя Волтера Мітті (2013)</h2>
+  <p>Красиве й спокійне кіно про подорожі, мрії та перезавантаження.</p>
+</article>
+
+<article class="card" data-category="company">
+  <div class="poster">🧠</div>
+  <span class="tag">Для компанії</span>
+  <h2>Початок (2010)</h2>
+  <p>Напружений трилер про сни всередині снів, який цікаво обговорити після перегляду.</p>
+</article>
